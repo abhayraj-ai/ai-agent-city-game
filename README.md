@@ -1,5 +1,7 @@
 # AgentCity
 
+[![CI](https://github.com/abhayraj-ai/ai-agent-city-game/actions/workflows/ci.yml/badge.svg)](https://github.com/abhayraj-ai/ai-agent-city-game/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-PolyForm_Noncommercial-orange.svg)](LICENSE) [![Live demo](https://img.shields.io/badge/demo-live-2ea44f.svg)](https://ai-agent-city-game.vercel.app)
+
 AgentCity is a playable 3D AI city simulation where citizens are autonomous agents with daily routines, needs, money, relationships, memory, and goals. Explore a Japanese neighborhood with animated citizens, blossom trees, shopfronts, a market, a schoolyard, and a riverside. The current cast has 26 active Japanese residents, all aged 18 or older, from young workers to seniors. Other citizen profiles remain inactive in the codebase.
 
 All 26 residents are textured, rigged humans built from free CC0 MakeHuman art,
@@ -301,3 +303,11 @@ cd frontend
 npm run lint
 npm run build
 ```
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks and the pull request workflow, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community guidelines.
+
+## Security
+
+Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
