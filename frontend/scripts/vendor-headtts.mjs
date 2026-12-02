@@ -21,9 +21,11 @@ console.log("HeadTTS copied to public/vendor/headtts");
 const head = join(root, "node_modules/@met4citizen/talkinghead"), vendor = join(root, "src/vendor/talkinghead");
 rmSync(vendor, { recursive: true, force: true });
 mkdirSync(vendor, { recursive: true });
-for (const file of ["dynamicbones.mjs", "playback-worklet.js"]) cpSync(join(head, "modules", file), join(vendor, file));
-cpSync(join(head, "LICENSE"), join(vendor, "LICENSE"));
 const source = readFileSync(join(head, "modules/talkinghead.mjs"), "utf8");
+// Copy the worklet and every sibling module talkinghead.mjs imports statically (dynamicbones.mjs, retargeter.mjs, …).
+const siblings = new Set(["playback-worklet.js", ...[...source.matchAll(/from\s*['"]\.\/([\w.-]+\.mjs)['"]/g)].map((m) => m[1])]);
+for (const file of siblings) cpSync(join(head, "modules", file), join(vendor, file));
+cpSync(join(head, "LICENSE"), join(vendor, "LICENSE"));
 const patched = source.replace("import(moduleName).then(", "new Promise(() => {}).then(");
 if (patched === source) throw new Error("TalkingHead changed: the dynamic lip-sync import was not found.");
 writeFileSync(join(vendor, "talkinghead.mjs"), patched);
